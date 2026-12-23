@@ -1,6 +1,3 @@
-{% import "macros/nav.html" as nav %}
-{% import "macros/footer.html" as site_footer %}
-{% import "macros/jsonld.html" as jsonld %}
 
 <!DOCTYPE html>
 {#
@@ -15,13 +12,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  {% set title = page.title | default(value=section.title | default(value=config.title)) %}
-  {% set description = page.description | default(value=section.description | default(value=config.description)) %}
-  {% if page %}{% set self_canonical = page.permalink %}{% elif section %}{% set self_canonical = section.permalink %}{% else %}{% set self_canonical = config.base_url ~ "/" %}{% endif %}
+  {% set title = page?.title | default(value=section?.title | default(value=config.title)) %}
+  {% set description = page?.description | default(value=section?.description | default(value=config.description)) %}
+  {% if page %}{% set self_canonical = page?.permalink %}{% elif section %}{% set self_canonical = section?.permalink %}{% else %}{% set self_canonical = config.base_url ~ "/" %}{% endif %}
 
   <title>{% block title %}{{ title }}{% endblock %} — The Future</title>
   <meta name="description" content="{% block description %}{{ description }}{% endblock %}">
-  {% set page_keywords = page.extra.keywords | default(value=section.extra.keywords | default(value="")) %}
+  {% set page_keywords = page?.extra?.keywords | default(value=section?.extra?.keywords | default(value=[])) %}
   {% if page_keywords %}<meta name="keywords" content="{{ page_keywords | join(sep=', ') }}">{% endif %}
   <meta name="author" content="The Future">
   <meta name="theme-color" content="#eef0ec" id="meta-theme-color">
@@ -38,25 +35,25 @@
   <link rel="canonical" href="{{ self_canonical }}">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   {# Machine-readable twins (scripts/build_llms.py): Markdown per page + LLM manifest #}
-  {% if page %}{% set md_path = page.path %}{% elif section %}{% set md_path = section.path %}{% else %}{% set md_path = "/" %}{% endif %}
-  {% set md_path = md_path | trim_start_matches(pat="/") | trim_end_matches(pat="/") %}
+  {% if page %}{% set md_path = page?.path %}{% elif section %}{% set md_path = section?.path %}{% else %}{% set md_path = "/" %}{% endif %}
+  {% set md_path = md_path | trim_start(pat="/") | trim_end(pat="/") %}
   <link rel="alternate" type="text/markdown" href="{{ config.base_url }}/md/{% if md_path %}{{ md_path }}{% else %}index{% endif %}.md">
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ config.base_url }}/llms.txt">
 
   {# Open Graph #}
-  {% if page and page.date %}
+  {% if page and page?.date %}
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="{{ page.date }}">
+  <meta property="article:published_time" content="{{ page?.date }}">
   {% else %}
   <meta property="og:type" content="website">
   {% endif %}
   <meta property="og:title" content="{% block og_title %}{{ title }}{% endblock %}">
   <meta property="og:description" content="{{ description }}">
-  {% set og_image_path = page.extra.og_image | default(value='og-en.png') %}
+  {% set og_image_path = page?.extra?.og_image | default(value='og-en.png') %}
   <meta property="og:image" content="{{ get_url(path=og_image_path) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{% if page and page.extra.og_image %}{{ title }} — The Future{% else %}The Future. A global movement: wordmark and wireframe globe{% endif %}">
+  <meta property="og:image:alt" content="{% if page and page?.extra?.og_image %}{{ title }} — The Future{% else %}The Future. A global movement: wordmark and wireframe globe{% endif %}">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="{{ self_canonical }}">
   <meta property="og:site_name" content="The Future">
@@ -82,9 +79,9 @@
   <noscript><style>.hero__subline,.reveal-up{opacity:1!important;transform:none!important;pointer-events:auto!important}</style></noscript>
   <link rel="alternate" type="application/atom+xml" title="The Future — Feed" href="{{ get_url(path='atom.xml') }}">
 
-  {{ jsonld::organization() }}
-  {{ jsonld::website(lang=lang) }}
-  {{ jsonld::webpage(title=title, description=description, url=self_canonical, lang=lang, keywords=page_keywords) }}
+  {{ <jsonld.organization /> }}
+  {{ <jsonld.website lang={lang} /> }}
+  {{ <jsonld.webpage title={title} description={description} url={self_canonical} lang={lang} keywords={page_keywords} /> }}
 
   {% block head_extra %}{% endblock %}
 
@@ -337,18 +334,18 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="icon-gradient" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#f43f5e"/><stop offset=".35" stop-color="#c026d3"/><stop offset=".7" stop-color="#6d28d9"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs></svg>
-  {{ nav::skip_link(lang=lang) }}
+  {{ <nav.skip_link lang={lang} /> }}
   <div class="ground" id="ground" aria-hidden="true"><canvas id="ground-mesh"></canvas></div>
-  {{ nav::topnav(lang=lang) }}
-  {{ nav::command_overlay(lang=lang) }}
+  {{ <nav.topnav lang={lang} /> }}
+  {{ <nav.command_overlay lang={lang} /> }}
 
   {% include "partials/share-overlay.html" %}
 
-  <main id="main" data-hex-page="{% if page %}{{ page.relative_path | split(pat='.') | first }}{% elif section %}{{ section.relative_path | split(pat='.') | first }}{% endif %}">
+  <main id="main" data-hex-page="{% if page %}{{ page?.relative_path | split(pat='.') | first }}{% elif section %}{{ section?.relative_path | split(pat='.') | first }}{% endif %}">
     {% block content %}{% endblock %}
   </main>
 
-  {% block footer %}{{ site_footer::footer(lang=lang) }}{% endblock %}
+  {% block footer %}{{ <footer.footer lang={lang} /> }}{% endblock %}
 
   {% include "partials/ui-scripts.html" %}
 

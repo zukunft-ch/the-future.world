@@ -1,7 +1,5 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% import "macros/forms.html" as forms %}
-{% block head_extra %}{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}{{ jsonld::contactpage(url=page.permalink, lang=lang) }}{% endblock %}
+{% block head_extra %}{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}{{ <jsonld.contactpage url={page.permalink} lang={lang} /> }}{% endblock %}
 {% block content %}
 <section class="page-hero" aria-label="{{ page.title }}">
   <div class="container container--narrow">
@@ -14,7 +12,7 @@
   <div class="container container--narrow">
     <h2>Write to us</h2>
     <p>Tell us a little about yourself, where you are based and what you would like to work on. Research, local organising, design, software and policy all have a place here. Want to found a group in your country? See <a href="{{ get_url(path='@/chapters.md') }}">how chapters work</a>.</p>
-    {{ forms::message(lang=lang) }}
+    {{ <forms.message lang={lang} /> }}
     <p>Or by email: <a href="mailto:{{ config.extra.contact_email }}">{{ config.extra.contact_email }}</a></p>
   </div>
 </section>

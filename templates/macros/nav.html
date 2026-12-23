@@ -1,23 +1,22 @@
-{% import "macros/brand.html" as brandmark %}
 {# ---- Skip link ---- #}
-{% macro skip_link(lang) %}
+{% component nav.skip_link(lang) %}
 <a class="skip-link" href="#main">{{ trans(key="skip_to_content", lang=lang) }}</a>
-{% endmacro %}
+{% endcomponent nav.skip_link %}
 
 {# World copy of avenir macros/nav.html: same markup, the-future.world links. #}
 {# ---- Top bar: brand · primary links · pins · join · menu ---- #}
-{% macro topnav(lang) %}
+{% component nav.topnav(lang, @current_url) %}
 {% set links = ["@/vision.md|nav_vision", "@/manifesto.md|nav_manifest", "@/program.md|nav_programm", "@/news/_index.md|nav_aktuelles", "@/people.md|nav_menschen"] %}
 <nav class="topnav" id="topnav" aria-label="Main navigation">
   <a class="topnav__brand" href="{{ get_url(path='@/_index.md', lang=lang) }}" aria-label="{{ trans(key='nav_home', lang=lang) }}">
     <span class="topnav__logo" id="topnav-logo"><canvas class="topnav__logo-canvas" id="topnav-mesh" aria-hidden="true"></canvas></span>
-    <span class="topnav__wordmark wm">{{ brandmark::wordmark(lang=lang) }}</span>
+    <span class="topnav__wordmark wm">{{ <brand.wordmark lang={lang} /> }}</span>
   </a>
   <div class="topnav__links">
     {% for item in links %}
     {% set l = item | split(pat="|") %}
     {% set u = get_url(path=l[0], lang=lang) %}
-    {% set active = current_url is defined and current_url is starting_with(u) %}
+    {% set active = current_url is defined and current_url is starting_with(pat=u) %}
     <a class="topnav__link{% if active %} is-active{% endif %}" href="{{ u }}"{% if active %} aria-current="page"{% endif %}>{{ trans(key=l[1], lang=lang) }}</a>
     {% endfor %}
   </div>
@@ -50,10 +49,10 @@
   </div>
 </aside>
 <div class="pins-toast" id="pins-toast" role="status" aria-live="polite"></div>
-{% endmacro %}
+{% endcomponent nav.topnav %}
 
 {# ---- Command overlay (glassmorphic panel) ---- #}
-{% macro command_overlay(lang) %}
+{% component nav.command_overlay(lang) %}
 <div class="overlay-backdrop" id="overlay-backdrop" aria-hidden="true"></div>
 <div class="command-overlay" id="command-overlay" aria-hidden="true" role="dialog" aria-label="{{ trans(key='aria_menu', lang=lang) }}">
   <div class="command-overlay__inner">
@@ -124,4 +123,4 @@
 
   </div>
 </div>
-{% endmacro %}
+{% endcomponent nav.command_overlay %}

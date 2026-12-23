@@ -1,8 +1,4 @@
 {% extends "base.html" %}
-{% import "macros/icons.html" as icons %}
-{% import "macros/pin.html" as pin %}
-{% import "macros/brand.html" as brandmark %}
-{% import "macros/visual.html" as visual %}
 
 {% block title %}{{ section.title }}{% endblock %}
 
@@ -15,7 +11,7 @@
 #}
 {% set x = section.extra %}
 {% set manifesto = get_page(path="manifesto.md") %}
-{% set theses = manifesto.extra.theses | default(value=[]) %}
+{% set theses = manifesto.extra?.theses | default(value=[]) %}
 {% set news = get_section(path="news/_index.md") %}
 
 {# ===== 0x0000 · Hero ===== #}
@@ -23,7 +19,7 @@
   <div class="lede__inner">
     <p class="eyebrow lede__kicker">A global movement</p>
     <h1 class="lede__title" id="lede-title">
-      <span class="lede__brand wm">{{ brandmark::wordmark(lang=lang) }}</span>
+      <span class="lede__brand wm">{{ <brand.wordmark lang={lang} /> }}</span>
       <span class="lede__claim">For everyone.</span>
     </h1>
     <p class="lede__lead">AI and robotics can create more prosperity, freedom and time. We build the politics that make those gains shared.</p>
@@ -46,7 +42,7 @@
   <div class="lede__foot">
     {% if news.pages | length > 0 %}{% set latest = news.pages | first %}
     <a class="lede__pinned" href="{{ latest.permalink }}">
-      <span class="lede__pinned-label">{{ pin::icon() }} {{ trans(key="pinned_by_you", lang=lang) }}</span>
+      <span class="lede__pinned-label">{{ <pin.icon /> }} {{ trans(key="pinned_by_you", lang=lang) }}</span>
       <span class="lede__pinned-title">{{ latest.title }}</span>
     </a>
     {% endif %}
@@ -75,7 +71,7 @@
           <span class="thesis-row__title">{{ t.title }}</span>
           <span class="thesis-row__arrow" aria-hidden="true">→</span>
         </a>
-        {{ pin::button(url=manifesto.permalink, hex=t.hex, title=t.title, page=manifesto.title, lang=lang) }}
+        {{ <pin.button url={manifesto.permalink} hex={t.hex} title={t.title} page={manifesto.title} lang={lang} /> }}
       </li>
       {% endfor %}
     </ol>
@@ -94,7 +90,7 @@
         <p class="layer__intro">Better technology should mean a better life. More productive economies can give people room to learn, create, care and start again. Getting there takes institutions that protect dignity, distribute opportunity and remain under democratic control.</p>
         <p class="layer__more"><a class="link-arrow" href="{{ get_url(path='@/vision.md') }}">Explore the vision</a></p>
       </header>
-      {{ visual::scene(slot="world-tomorrow", lang=lang, sizes="(min-width: 1440px) 648px, (min-width: 1100px) calc(50vw - 72px), (max-width: 500px) calc(100vw - 40px), 92vw") }}
+      {{ <visual.scene slot="world-tomorrow" lang={lang} sizes="(min-width: 1440px) 648px, (min-width: 1100px) calc(50vw - 72px), (max-width: 500px) calc(100vw - 40px), 92vw" /> }}
     </div>
   </div>
 </section>
@@ -112,15 +108,15 @@
     <ul class="pillar-grid">
       {% for item in x.pillars %}
       {% set purl = get_url(path=item.link) %}
-      {% set slug = item.link | trim_start_matches(pat="@/") | trim_end_matches(pat=".md") %}
+      {% set slug = item.link | trim_start(pat="@/") | trim_end(pat=".md") %}
       <li class="pillar-cell reveal-up">
         <a class="pillar-cell__link" href="{{ purl }}">
           <span class="pillar-cell__hex">{{ item.hex }}</span>
-          <span class="pillar-cell__icon">{{ icons::icon(name=item.icon) }}</span>
+          <span class="pillar-cell__icon">{{ <icons.icon name={item.icon} /> }}</span>
           <span class="pillar-cell__title">{{ item.title }}</span>
           <span class="pillar-cell__text">{{ item.text }}</span>
         </a>
-        {{ pin::button(url=purl, hex=item.hex ~ "00", title=item.title, page=trans(key="nav_programm", lang=lang), lang=lang) }}
+        {{ <pin.button url={purl} hex={item.hex ~ "00"} title={item.title} page={trans(key="nav_programm", lang=lang)} lang={lang} /> }}
       </li>
       {% endfor %}
     </ul>

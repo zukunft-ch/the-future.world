@@ -1,14 +1,11 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% import "macros/visual.html" as visual %}
-{% import "macros/visual_guide.html" as visual_guide %}
 
 {# Same markup as avenir page.html; no Zukunftslabor evidence/monitor blocks on this site. #}
 {% block head_extra %}
-{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}
-{% if page.date %}{{ jsonld::article(page=page, lang=lang) }}{% endif %}
+{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}
+{% if page.date %}{{ <jsonld.article page={page} lang={lang} /> }}{% endif %}
 {% if page.extra.faq is defined %}
-{{ jsonld::faqpage(faq_items=page.extra.faq) }}
+{{ <jsonld.faqpage faq_items={page.extra.faq} /> }}
 {% endif %}
 {% endblock %}
 
@@ -22,17 +19,17 @@
     {% endif %}
     {% if page.date %}
     {% set author = page.extra.author | default(value=trans(key="author_default", lang=lang)) %}
-    {% if lang == "en" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "en_GB" %}
-    {% elif lang == "fr" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "fr_CH" %}
-    {% elif lang == "it" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "it_CH" %}
-    {% else %}{% set date_fmt = "%-d. %B %Y" %}{% set date_locale = "de_CH" %}{% endif %}
+    {% if lang == "en" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "en_GB" %}
+    {% elif lang == "fr" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "fr_CH" %}
+    {% elif lang == "it" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "it_CH" %}
+    {% else %}{% set date_fmt = "d. MMMM y" %}{% set date_locale = "de_CH" %}{% endif %}
     <p class="page-hero__byline">
       <time datetime="{{ page.date }}">{{ page.date | date(format=date_fmt, locale=date_locale) }}</time>
       <span aria-hidden="true"> · </span>
       <span>{{ author }}</span>
     </p>
     {% endif %}
-    {{ visual::hero(url=page.permalink, lang=lang) }}
+    {{ <visual.hero url={page.permalink} lang={lang} /> }}
   </div>
 </section>
 
@@ -72,7 +69,7 @@
 
       {% if sec.items is defined %}
       {% if sec.presentation is defined and sec.presentation == "evidence" %}
-      {{ visual_guide::evidence(items=sec.items, label=sec.title) }}
+      {{ <visual_guide.evidence items={sec.items} label={sec.title} /> }}
       {% else %}
       <ul>
         {% for item in sec.items %}
@@ -82,7 +79,7 @@
       {% endif %}
       {% endif %}
       {% if sec.steps is defined %}
-      {{ visual_guide::flow(steps=sec.steps, label=sec.title) }}
+      {{ <visual_guide.flow steps={sec.steps} label={sec.title} /> }}
       {% endif %}
     </div>
   </section>

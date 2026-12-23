@@ -1,10 +1,8 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% import "macros/pin.html" as pin %}
 
 {# World copy of avenir vision.html without the Swiss monitor sparklines and visuals catalogue. #}
 {% block head_extra %}
-{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}
+{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}
 {% endblock %}
 
 {% block content %}

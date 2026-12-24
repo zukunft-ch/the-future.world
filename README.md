@@ -1,8 +1,19 @@
-# The Future
+<p align="center">
+  <a href="https://the-future.world">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="The Future: a global movement, for everyone" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 International website for The Future. Built with Zola **0.22.1** and the Avenir
 brand tokens, typography and self-hosted fonts. Do not use Zola 0.23+: these
 Tera templates use the macro syntax supported by the pinned version.
+
+<p align="center">
+  <a href="https://the-future.world"><img src=".github/assets/website.png" alt="The home page of the-future.world with its wireframe globe" width="760"></a>
+</p>
 
 ```sh
 git submodule update --init

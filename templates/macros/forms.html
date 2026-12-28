@@ -3,7 +3,7 @@
    world additions: optional country field and a topic ("general" | "chapter"). The worker tags
    records from this origin with site "world". #}
 
-{% macro newsletter(lang) %}
+{% component forms.newsletter(lang, @config) %}
 <div class="glass-card">
   <form class="newsletter-form newsletter-form--world" id="newsletter-form" novalidate>
     <label for="newsletter-email" class="sr-only">{{ trans(key='label_email', lang=lang) }}</label>
@@ -53,9 +53,9 @@
   });
 })();
 </script>
-{% endmacro %}
+{% endcomponent forms.newsletter %}
 
-{% macro message(lang, topic="general", message_label="") %}
+{% component forms.message(lang, topic="general", message_label="", @config) %}
 <form class="contact-form" id="contact-form" novalidate>
   <div>
     <label for="contact-name">{{ trans(key="label_name", lang=lang) }}</label>
@@ -123,4 +123,4 @@
   });
 })();
 </script>
-{% endmacro %}
+{% endcomponent forms.message %}

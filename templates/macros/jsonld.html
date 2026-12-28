@@ -1,39 +1,39 @@
 {# ---- Organization — every page ---- #}
-{% macro organization() %}
+{% component jsonld.organization(@config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization",
+  "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization",
   "name": "The Future",
-  "url": "{{ config.base_url | trim_end_matches(pat='/') }}",
-  "logo": "{{ config.base_url | trim_end_matches(pat='/') }}/favicon.svg",
+  "url": "{{ config.base_url | trim_end(pat='/') }}",
+  "logo": "{{ config.base_url | trim_end(pat='/') }}/favicon.svg",
   "email": "hey@die-zukunft.ch",
   "sameAs": ["https://github.com/zukunft-ch"],
   "knowsAbout": ["Artificial intelligence policy", "Sovereign AI", "Compute infrastructure", "Robotics and automation", "Universal basic income", "AI dividend", "Automation dividend", "Universal basic wealth", "Open government"],
   "subOrganization": { "@type": "PoliticalParty", "name": "Die Zukunft", "url": "https://die-zukunft.ch" }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.organization %}
 
 {# ---- WebSite — every page ---- #}
-{% macro website(lang) %}
+{% component jsonld.website(lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#website",
+  "@id": "{{ config.base_url | trim_end(pat='/') }}/#website",
   "name": "The Future",
-  "url": "{{ config.base_url | trim_end_matches(pat='/') }}",
+  "url": "{{ config.base_url | trim_end(pat='/') }}",
   "inLanguage": "en",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "publisher": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization" }
+  "publisher": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization" }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.website %}
 
 {# ---- WebPage — every page ---- #}
-{% macro webpage(title, description, url, lang, keywords="") %}
+{% component jsonld.webpage(title, description, url, lang, keywords=[], @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,8 +42,8 @@
   "description": {{ description | json_encode() | safe }},
   "url": {{ url | json_encode() | safe }},
   "inLanguage": "en",
-  "isPartOf": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#website" },
-  "publisher": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization" },
+  "isPartOf": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#website" },
+  "publisher": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization" },
   "mainEntityOfPage": {{ url | json_encode() | safe }},
   {% if keywords %}"keywords": {{ keywords | json_encode() | safe }},
   "about": [{% for k in keywords %}{ "@type": "Thing", "name": {{ k | json_encode() | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
@@ -53,10 +53,10 @@
   }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.webpage %}
 
 {# ---- BreadcrumbList — content pages (not homepage) ---- #}
-{% macro breadcrumb(title, url, lang) %}
+{% component jsonld.breadcrumb(title, url, lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "{{ config.base_url | trim_end_matches(pat='/') }}/"
+      "item": "{{ config.base_url | trim_end(pat='/') }}/"
     },
     {
       "@type": "ListItem",
@@ -77,10 +77,10 @@
   ]
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.breadcrumb %}
 
 {# ---- ItemList — program page (pillar listing) ---- #}
-{% macro itemlist(chapters, lang) %}
+{% component jsonld.itemlist(chapters, lang) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,10 +100,10 @@
   ]
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.itemlist %}
 
 {# ---- ContactPage — contact page ---- #}
-{% macro contactpage(url, lang) %}
+{% component jsonld.contactpage(url, lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -112,14 +112,14 @@
   "url": {{ url | json_encode() | safe }},
   "mainEntity": {
     "@type": "Organization",
-    "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization"
+    "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization"
   }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.contactpage %}
 
 {# ---- FAQPage — basic-income template ---- #}
-{% macro faqpage(faq_items) %}
+{% component jsonld.faqpage(faq_items) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,10 +138,10 @@
   ]
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.faqpage %}
 
 {# ---- NewsArticle — news posts ---- #}
-{% macro article(page, lang) %}
+{% component jsonld.article(page, lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -149,15 +149,15 @@
   "headline": {{ page.title | json_encode() | safe }},
   "description": {{ page.description | default(value="") | json_encode() | safe }},
   "datePublished": "{{ page.date }}",
-  "dateModified": "{{ page.updated | default(value=page.date) }}",
+  "dateModified": "{{ page.updated or page.date }}",
   "inLanguage": "en",
   "url": {{ page.permalink | json_encode() | safe }},
   "mainEntityOfPage": {{ page.permalink | json_encode() | safe }},
   "image": "{{ get_url(path=page.extra.og_image | default(value='og-en.png')) }}",
-  "author": { "@id": "{{ config.base_url | trim_end_matches(pat='/') | safe }}/#organization" },
-  "publisher": { "@id": "{{ config.base_url | trim_end_matches(pat='/') | safe }}/#organization" },
+  "author": { "@id": "{{ config.base_url | trim_end(pat='/') | safe }}/#organization" },
+  "publisher": { "@id": "{{ config.base_url | trim_end(pat='/') | safe }}/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/"
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.article %}

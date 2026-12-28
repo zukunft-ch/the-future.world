@@ -1,10 +1,7 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% import "macros/pin.html" as pin %}
-{% import "macros/visual.html" as visual %}
 
 {% block head_extra %}
-{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}
+{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}
 {% endblock %}
 
 {% block content %}
@@ -14,10 +11,10 @@
   keeps its address across revisions. New parts take the next free slot.
 #}
 {% set x = page.extra %}
-{% if lang == "en" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "en_GB" %}
-{% elif lang == "fr" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "fr_CH" %}
-{% elif lang == "it" %}{% set date_fmt = "%-d %B %Y" %}{% set date_locale = "it_CH" %}
-{% else %}{% set date_fmt = "%-d. %B %Y" %}{% set date_locale = "de_CH" %}{% endif %}
+{% if lang == "en" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "en_GB" %}
+{% elif lang == "fr" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "fr_CH" %}
+{% elif lang == "it" %}{% set date_fmt = "d MMMM y" %}{% set date_locale = "it_CH" %}
+{% else %}{% set date_fmt = "d. MMMM y" %}{% set date_locale = "de_CH" %}{% endif %}
 
 <section class="page-hero manifest-hero" data-hex="0x1000" aria-labelledby="manifest-title">
   <div class="container">
@@ -63,13 +60,13 @@
       <p class="manifest-sec__text">{{ t.text | safe }}</p>
       {% if t.link %}<p class="manifest-sec__link"><a class="link-arrow" href="{{ get_url(path=t.link, lang=lang) }}">{{ t.link_text }}</a></p>{% endif %}
       <div class="manifest-sec__actions">
-        {{ pin::button(url=page.permalink, hex=t.hex, title=t.title, page=page.title, lang=lang, labelled=true) }}
+        {{ <pin.button url={page.permalink} hex={t.hex} title={t.title} page={page.title} lang={lang} labelled={true} /> }}
         <button class="pin-btn pin-btn--labelled" type="button" data-copy-link="#{{ t.hex }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="pin-btn__label">{{ trans(key="copy_link", lang=lang) }}</span></button>
       </div>
     </div>
   </div>
 </section>
-{{ visual::interlude(hex=t.hex, lang=lang) }}
+{{ <visual.interlude hex={t.hex} lang={lang} /> }}
 {% endfor %}
 
 {# ---- Commitments ---- #}

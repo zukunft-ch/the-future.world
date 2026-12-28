@@ -1,6 +1,5 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% block head_extra %}{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}{% endblock %}
+{% block head_extra %}{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}{% endblock %}
 {% block content %}
 {# Same structure as avenir info.html: a directory of the site. #}
 <section class="page-hero" aria-label="{{ page.title }}">
@@ -26,7 +25,7 @@
     <h2>{{ trans(key="nav_programm", lang=lang) }}</h2>
     <ul>
       {% set home = get_section(path="_index.md") %}
-      {% for item in home.extra.pillars %}<li><a href="{{ get_url(path=item.link) }}">{{ item.title }}</a></li>{% endfor %}
+      {% for item in home.extra?.pillars %}<li><a href="{{ get_url(path=item.link) }}">{{ item.title }}</a></li>{% endfor %}
     </ul>
   </div>
 </section>

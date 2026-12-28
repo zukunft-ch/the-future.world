@@ -7,7 +7,7 @@
   </a>
 </p>
 
-International website for The Future. Built with Zola **0.22.1** and the Avenir
+International website for The Future. Built with Zola **0.23.6** and the Avenir
 brand tokens, typography and self-hosted fonts. Do not use Zola 0.23+: these
 Tera templates use the macro syntax supported by the pinned version.
 

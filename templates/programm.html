@@ -1,12 +1,9 @@
 {% extends "base.html" %}
-{% import "macros/jsonld.html" as jsonld %}
-{% import "macros/icons.html" as icons %}
-{% import "macros/visual.html" as visual %}
 
 {% block head_extra %}
-{{ jsonld::breadcrumb(title=page.title, url=page.permalink, lang=lang) }}
+{{ <jsonld.breadcrumb title={page.title} url={page.permalink} lang={lang} /> }}
 {% if page.extra.chapters %}
-{{ jsonld::itemlist(chapters=page.extra.chapters, lang=lang) }}
+{{ <jsonld.itemlist chapters={page.extra.chapters} lang={lang} /> }}
 {% endif %}
 {% endblock %}
 
@@ -36,9 +33,9 @@
   <section class="canvas canvas--content" aria-label="{{ ch.title }}">
     <div class="container container--narrow">
       <div class="program-chapter glass-card">
-        {% if ch.link %}{{ visual::chapter(path=ch.link, lang=lang) }}{% endif %}
+        {% if ch.link %}{{ <visual.chapter path={ch.link} lang={lang} /> }}{% endif %}
         <div class="program-chapter__body">
-        {% if ch.icon %}<p class="glass-card__icon">{{ icons::icon(name=ch.icon) }}</p>{% endif %}
+        {% if ch.icon %}<p class="glass-card__icon">{{ <icons.icon name={ch.icon} /> }}</p>{% endif %}
         <h2 class="program-chapter__title">{{ ch.title }}</h2>
         <p class="program-chapter__text">{{ ch.text }}</p>
         {% if ch.link %}
